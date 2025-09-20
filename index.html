@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Red de Comedores Escolares Comunitarios – UVM</title>
+<style>
+  :root{
+    --uvm-red:#E30613; --uvm-red-dark:#b10510;
+    --charcoal:#1d2433; --bg:#f8f9fb; --fg:var(--charcoal); --muted:#4a5568;
+    --brand:var(--uvm-red); --brand2:#0f8a00;
+    --card:#fff; --border:#e3e7ee; --focus:#ffd166;
+    --maxw:1080px; --fs:1rem; --lh:1.6;
+  }
+  .hc{ --bg:#000; --fg:#fff; --muted:#e6e6e6; --card:#111; --border:#444; --brand:#0ff; --brand2:#9f0; }
+  .easy{ --fs:1.15rem; --lh:1.85; }
+
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font:500 var(--fs)/var(--lh) system-ui,-apple-system,"Segoe UI",Roboto,Arial}
+  a{color:var(--brand)}
+  .wrap{max-width:var(--maxw);margin:auto;padding:0 1rem}
+  .skip-link{position:absolute;left:-9999px}
+  .skip-link:focus{position:static;padding:.5rem 1rem;background:#fff;color:#000;border-radius:.5rem}
+
+  header{background:linear-gradient(180deg,var(--uvm-red) 0%,var(--uvm-red-dark) 100%);color:#fff}
+  .topbar{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;padding:.6rem 0}
+  .brand-text{font-size:1.8rem;font-weight:900;letter-spacing:.5px}
+  nav[role="navigation"] a{color:#fff;text-decoration:none;padding:.5rem .75rem;border-radius:.6rem}
+  nav[role="navigation"] a:hover,nav[role="navigation"] a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;background:#ffffff22}
+  .brand-sub{
+    margin-top:.6rem;font-size:1rem;font-weight:600;color:#fff;text-align:center;width:100%;
+    border-top:1px solid #ffffff44; padding-top:.4rem;
+  }
+
+  .hero{padding:2.25rem 0 1.5rem;text-align:center}
+  .hero h1{margin:0 0 .25rem;font-size:clamp(1.6rem,3vw,2.3rem)}
+  .hero p{margin:.25rem auto 1rem;max-width:820px;color:#ffeff0}
+  .controls{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+  .btn{border:1px solid #ffffff55;background:#ffffff22;color:#fff;padding:.5rem .85rem;border-radius:.6rem;cursor:pointer}
+  .btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+  section{padding:2.2rem 0; border-top:1px solid var(--border);} 
+  .section-title{font-weight:800;margin:0 0 .75rem;font-size:clamp(1.3rem,2.2vw,1.7rem)}
+  .lead{color:var(--muted);max-width:850px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:1.1rem;box-shadow:0 1px 1px rgba(0,0,0,.03)}
+  .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .pill{display:inline-block;padding:.22rem .6rem;border-radius:999px;background:#ffe5e7;color:#6e0b12;font-weight:700;font-size:.8rem}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:.8rem;overflow:hidden}
+  th,td{padding:.9rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  thead th{background:var(--uvm-red-dark);color:#fff}
+  tr:last-child td{border-bottom:none}
+  /* Zebra for enriched POUR */
+  .zebra tbody tr:nth-child(even){background:#f7f9fc}
+  .zebra tbody tr:nth-child(odd){background:#ffffff}
+  .nowrap{white-space:nowrap}
+  .small{font-size:.95rem}
+
+  /* Escalabilidad cards */
+  .stages{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:stretch}
+  .stage{background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:1rem 1.2rem;box-shadow:0 1px 1px rgba(0,0,0,.04)}
+  .stage-header{display:flex;align-items:center;gap:.6rem;margin-bottom:.25rem}
+  .badge{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--uvm-red-dark);color:#fff;font-weight:800}
+  .badge.done{background:var(--uvm-red-dark)}
+  .badge.done::after{content:'¹3';font-weight:900}
+  .badge.num::after{content:attr(data-num)}
+  .stage h3{margin:0}
+  .stage .kicker{font-size:.9rem;color:var(--muted);margin:.25rem 0 .5rem}
+  .hline{height:6px;background:linear-gradient(90deg,#2e7d32,#6fbf73,#f1c40f,#e67e22,#c0392b);border-radius:999px;margin-top:1rem}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:.4rem}
+
+  footer{padding:2rem 0;border-top:1px solid var(--border);color:var(--muted)}
+
+  .back-to-top {position:fixed; bottom:1.5rem; right:1.5rem;background:var(--brand); color:#fff;border:none; border-radius:50%;width:48px; height:48px;font-size:1.2rem; cursor:pointer;display:none; box-shadow:0 2px 6px rgba(0,0,0,.3);} 
+  .back-to-top:focus-visible {outline:3px solid var(--focus);outline-offset:3px;}
+
+  /* OKRs */
+  .okr-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .okr{background:var(--card);border:1px solid var(--border);border-radius:1rem;padding:1rem}
+  .okr h3{margin:.2rem 0 .6rem}
+  .progress{height:14px;background:#eef2f7;border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+  .bar{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0}
+  .metric{font-size:.9rem;color:var(--muted);margin-top:.5rem}
+
+  /* Reduced motion respect */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+<header>
+  <div class="wrap topbar">
+    <div class="brand-text">UVM</div>
+    <nav role="navigation" aria-label="Navegación principal">
+      <a href="#introduccion">Inicio</a>
+      <a href="#definicion">Definición</a>
+      <a href="#promesa">Promesa</a>
+      <a href="#grupo">Grupo objetivo</a>
+      <a href="#ingresos">Ingresos</a>
+      <a href="#escalabilidad">Escalabilidad</a>
+      <a href="#okrs">OKRs</a>
+      <a href="#contacto">Participa</a>
+      <a href="#pour">POUR</a>
+    </nav>
+    <div class="brand-sub">Diseñar para Compartir – Equipo 6 · Prototipo Académico</div>
+  </div>
+  <div class="wrap hero">
+    <h1>Red de Comedores Escolares Comunitarios</h1>
+    <p>Modelo de negocio inclusivo: asegura alimentación escolar nutritiva y crea empleo digno para madres y padres de familia.</p>
+    <div class="controls" role="group" aria-label="Controles de accesibilidad">
+      <button class="btn" id="bigger" aria-label="Aumentar tamaño de fuente">A+</button>
+      <button class="btn" id="smaller" aria-label="Reducir tamaño de fuente">A−</button>
+      <button class="btn" id="contrast" aria-pressed="false" aria-label="Alternar alto contraste">Alto contraste</button>
+      <button class="btn" id="easy" aria-pressed="false" aria-label="Alternar modo lectura fácil">Lectura fácil</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenido" class="wrap" role="main">
+  <section id="introduccion">
+    <h2 class="section-title">Introducción</h2>
+    <p class="lead">
+      En las últimas décadas, los modelos de negocio inclusivos han tomado relevancia como una alternativa viable para resolver problemáticas sociales profundas, al mismo tiempo que generan valor económico y comunitario. 
+      El presente trabajo diseña un modelo bajo el caso <strong>Red de Comedores Escolares Comunitarios</strong>, cuyo propósito es garantizar acceso a alimentación nutritiva a niñas, niños y jóvenes en comunidades marginadas, 
+      mientras se generan oportunidades de empleo para madres y padres de bajos recursos.
+    </p>
+  </section>
+
+  <section id="definicion">
+    <h2 class="section-title">Definición del modelo</h2>
+    <p>El modelo de negocio inclusivo corresponde al tipo <strong>empleados</strong>, pues busca integrar formalmente a madres y padres de familia en la operación de los comedores escolares. 
+       Estas personas, que carecen de empleos estables, son capacitadas como cocineros, proveedores y administradores, convirtiéndose en actores clave. 
+       Además, beneficia a los niños y jóvenes (consumidores) y a proveedores locales (red de suministro).</p>
+  </section>
+
+  <section id="promesa">
+    <h2 class="section-title">Promesa de valor y objetivos</h2>
+    <div class="grid">
+      <div class="card"><h3 class="pill">Promesa</h3><p>Transformar la realidad de comunidades marginadas al unir alimentación saludable, educación y empleo digno en un mismo propósito.</p></div>
+      <div class="card"><h3 class="pill">Objetivo 1</h3><p>Asegurar que ningún niño en edad escolar asista con hambre, generando al mismo tiempo empleo formal para familias desempleadas.</p></div>
+      <div class="card"><h3 class="pill">Objetivo 2</h3><p>Implementar un modelo sostenible que aproveche recursos locales, capacite a la comunidad y fomente la economía circular.</p></div>
+    </div>
+  </section>
+
+  <section id="grupo">
+    <h2 class="section-title">Grupo objetivo e interacción</h2>
+    <div class="grid">
+      <div class="card"><h3 class="pill">Beneficiarios principales</h3><p>Niñas, niños y adolescentes de comunidades marginadas con barreras de acceso a una alimentación suficiente y nutritiva.</p></div>
+      <div class="card"><h3 class="pill">Secundarios</h3><p>Madres y padres que reciben capacitación y empleo digno en cocina y gestión.</p></div>
+    </div>
+  </section>
+
+  <section id="ingresos">
+    <h2 class="section-title">Modelos de ingresos</h2>
+    <div class="grid">
+      <div class="card"><h3 class="pill">Solidario</h3><p>Cuotas diferenciadas por nivel socioeconómico, garantizando que nadie quede fuera por falta de recursos.</p></div>
+      <div class="card"><h3 class="pill">Comunitario</h3><p>Participación activa de la comunidad, empresas y ONGs en la generación de ingresos mediante alianzas, eventos y economía circular.</p></div>
+    </div>
+  </section>
+
+  <section id="escalabilidad" aria-labelledby="escalabilidad-title">
+    <h2 class="section-title" id="escalabilidad-title">Escalabilidad</h2>
+    <p class="lead">Escalar significa multiplicar el impacto a más comunidades sin perder sostenibilidad.</p>
+    <div class="stages" role="list">
+      <article class="stage" role="listitem" aria-labelledby="st1-title">
+        <div class="stage-header">
+          <span class="badge done" aria-label="Fase completada"></span>
+          <h3 id="st1-title">Fase 1 · Local</h3>
+        </div>
+        <div class="kicker">Piloto</div>
+        <ul>
+          <li>Piloto en una escuela.</li>
+          <li>Empleo para padres.</li>
+          <li>Validación del modelo.</li>
+        </ul>
+      </article>
+      <article class="stage" role="listitem" aria-labelledby="st2-title">
+        <div class="stage-header">
+          <span class="badge num" data-num="2" aria-hidden="true"></span>
+          <h3 id="st2-title">Fase 2 · Regional</h3>
+        </div>
+        <div class="kicker">Escala municipal</div>
+        <ul>
+          <li>Expansión a municipios.</li>
+          <li>Alianzas con productores.</li>
+          <li>Más empleos comunitarios.</li>
+        </ul>
+      </article>
+      <article class="stage" role="listitem" aria-labelledby="st3-title">
+        <div class="stage-header">
+          <span class="badge num" data-num="3" aria-hidden="true"></span>
+          <h3 id="st3-title">Fase 3 · Nacional y digital</h3>
+        </div>
+        <div class="kicker">Plataforma</div>
+        <ul>
+          <li>Extensión a otros estados.</li>
+          <li>Plataforma digital de gestión.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="hline" aria-hidden="true"></div>
+  </section>
+
+  <section id="okrs" aria-labelledby="okrs-title">
+    <h2 class="section-title" id="okrs-title">OKRs del proyecto</h2>
+    <p class="lead">Objetivos y resultados clave con avance trimestral.</p>
+    <div class="okr-grid">
+      <div class="okr">
+        <h3>O1 · Cero hambre en escuelas piloto</h3>
+        <ul>
+          <li>KR1: 100% de alumnos reciben 1 comida balanceada diaria.</li>
+          <li>KR2: Desnutrición < 5% en 6 meses.</li>
+        </ul>
+        <div class="progress" aria-label="Avance objetivo 1" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72">
+          <div class="bar" style="width:72%"></div>
+        </div>
+        <div class="metric">72% completado</div>
+      </div>
+      <div class="okr">
+        <h3>O2 · Empleo digno comunitario</h3>
+        <ul>
+          <li>KR1: 20 padres/madres contratados con IMSS.</li>
+          <li>KR2: 80% con capacitación culinaria certificada.</li>
+        </ul>
+        <div class="progress" aria-label="Avance objetivo 2" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58">
+          <div class="bar" style="width:58%"></div>
+        </div>
+        <div class="metric">58% completado</div>
+      </div>
+      <div class="okr">
+        <h3>O3 · Plataforma de gestión</h3>
+        <ul>
+          <li>KR1: Módulo de inventarios y costos activo.</li>
+          <li>KR2: Tablero de impacto y transparencia pública.</li>
+        </ul>
+        <div class="progress" aria-label="Avance objetivo 3" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="41">
+          <div class="bar" style="width:41%"></div>
+        </div>
+        <div class="metric">41% completado</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2 class="section-title">Participa</h2>
+    <div class="grid">
+      <div class="card"><h3 class="pill">¿Cómo ayudar?</h3><ul><li>Apadrina becas alimentarias.</li><li>Conviértete en aliado (empresa/ONG).</li><li>Súmate como voluntario.</li></ul></div>
+      <form class="card" id="contactForm" novalidate onsubmit="event.preventDefault();">
+        <h3 class="pill">Contacto</h3>
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" required aria-required="true" style="width:100%">
+        <label for="correo">Correo</label>
+        <input id="correo" name="correo" type="email" required aria-required="true" style="width:100%">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="4" style="width:100%"></textarea>
+        <button class="btn" style="background:var(--brand);color:#fff">Enviar</button>
+        <div id="msg" aria-live="polite" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="pour">
+    <h2 class="section-title">Metodología POUR</h2>
+    <p class="lead">POUR significa: <strong>P</strong>erceivable, <strong>O</strong>perable, <strong>U</strong>nderstandable y <strong>R</strong>obust. A continuación, una tabla enriquecida con ejemplos aplicados al prototipo y criterios de validación.</p>
+    <table class="zebra">
+      <thead>
+        <tr>
+          <th class="nowrap">Principio</th>
+          <th>Aplicación</th>
+          <th>Ejemplo en el prototipo</th>
+          <th>Por qué / Criterio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>👁️ P – Perceptible</td>
+          <td>Texto alternativo, contraste alto, tipografía adaptable.</td>
+          <td>Botones <em>A+ / A−</em> ajustan tamaño de fuente; botón <em>Alto contraste</em> invierte colores.</td>
+          <td>Mejora lectura para baja visión. Criterio: contraste &ge; 4.5:1 (WCAG 2.1 AA).</td>
+        </tr>
+        <tr>
+          <td>⌨️ O – Operable</td>
+          <td>Skip link, botones accesibles, navegación con teclado y foco visible.</td>
+          <td>Enlace “Saltar al contenido principal” y navegación por <kbd>Tab</kbd> en toda la UI.</td>
+          <td>Uso sin mouse. Criterio: todo operable vía teclado; foco siempre visible.</td>
+        </tr>
+        <tr>
+          <td>🧠 U – Comprensible</td>
+          <td>Lenguaje claro; formularios con etiquetas y mensajes en vivo.</td>
+          <td>Formulario con <code>label</code> asociados, validación con <code>aria-invalid</code> y feedback en <code>aria-live</code>.</td>
+          <td>Reduce errores del usuario. Criterio: identificación y sugerencia de corrección de errores.</td>
+        </tr>
+        <tr>
+          <td>🔧 R – Robusto</td>
+          <td>HTML5 semántico, roles ARIA, diseño responsive.</td>
+          <td>Uso de <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, roles ARIA y compatibilidad móvil.</td>
+          <td>Funciona con NVDA/JAWS, VoiceOver, TalkBack. Criterio: marcado válido y compatible.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer class=\"wrap\">
+  <p><strong>UVM – Diseñar para Compartir · Equipo 6</strong></p>
+  <p><strong>Integrantes:</strong> José Aldo Tamez · Josuel Gómez Carrillo · Julieta Díaz Martínez · Julián Javier Labra Ramos</p>
+  <p>Prototipo académico aplicando la metodología POUR para accesibilidad.</p>
+  <p><em>Fecha: Septiembre 2025</em></p>
+</footer>
+
+<button class="back-to-top" id="toTop" aria-label="Volver al inicio">↑</button>
+
+<script>
+  const bigger=document.getElementById('bigger');
+  const smaller=document.getElementById('smaller');
+  const contrastBtn=document.getElementById('contrast');
+  const easyBtn=document.getElementById('easy');
+  let base=1.0;
+  const setFs=()=>document.documentElement.style.setProperty('--fs',base+'rem');
+  bigger.addEventListener('click',()=>{base=Math.min(1.4,base+0.1);setFs()});
+  smaller.addEventListener('click',()=>{base=Math.max(0.9,base-0.1);setFs()});
+  contrastBtn.addEventListener('click',()=>{
+    const active=document.body.classList.toggle('hc');
+    contrastBtn.setAttribute('aria-pressed', String(active));
+  });
+  easyBtn.addEventListener('click',()=>{
+    const active=document.body.classList.toggle('easy');
+    easyBtn.setAttribute('aria-pressed', String(active));
+  });
+
+  const toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',()=>{toTop.style.display=window.scrollY>300?'block':'none';});
+  toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Form validation with ARIA feedback
+  const form=document.getElementById('contactForm');
+  const msg=document.getElementById('msg');
+  const fields=['nombre','correo'];
+  const setInvalid=(el,invalid)=>{
+    el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+    el.style.borderColor = invalid ? '#d33' : '';
+  }
+  fields.forEach(id=>{
+    const el=document.getElementById(id);
+    el.addEventListener('blur',()=>setInvalid(el,!el.checkValidity()));
+  });
+  form.addEventListener('submit',()=>{
+    let firstInvalid=null; let invalidCount=0;
+    fields.forEach(id=>{
+      const el=document.getElementById(id);
+      const invalid=!el.checkValidity();
+      setInvalid(el, invalid);
+      if(invalid && !firstInvalid){ firstInvalid=el; }
+      if(invalid) invalidCount++;
+    });
+    if(firstInvalid){
+      firstInvalid.focus();
+      msg.textContent = `Faltan ${invalidCount} campo(s) obligatorio(s).`;
+    } else {
+      msg.textContent='¡Gracias! Responderemos pronto.';
+      form.reset();
+      fields.forEach(id=>setInvalid(document.getElementById(id), false));
+    }
+  });
+</script>
+</body>
+</html>
