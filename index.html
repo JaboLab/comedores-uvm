@@ -6,13 +6,17 @@
 <title>Red de Comedores Escolares Comunitarios – UVM</title>
 <style>
   :root{
+  --row-odd:#ffffff;
+  --row-even:#f7f9fc;
     --uvm-red:#E30613; --uvm-red-dark:#b10510;
     --charcoal:#1d2433; --bg:#f8f9fb; --fg:var(--charcoal); --muted:#4a5568;
     --brand:var(--uvm-red); --brand2:#0f8a00;
     --card:#fff; --border:#e3e7ee; --focus:#ffd166;
     --maxw:1080px; --fs:1rem; --lh:1.6;
   }
-  .hc{ --bg:#000; --fg:#fff; --muted:#e6e6e6; --card:#111; --border:#444; --brand:#0ff; --brand2:#9f0; }
+  .hc{
+  --row-odd:#151515;
+  --row-even:#1e1e1e; --bg:#000; --fg:#fff; --muted:#e6e6e6; --card:#111; --border:#444; --brand:#0ff; --brand2:#9f0; }
   .easy{ --fs:1.15rem; --lh:1.85; }
 
   html{scroll-behavior:smooth}
@@ -51,8 +55,8 @@
   thead th{background:var(--uvm-red-dark);color:#fff}
   tr:last-child td{border-bottom:none}
   /* Zebra for enriched POUR */
-  .zebra tbody tr:nth-child(even){background:#f7f9fc}
-  .zebra tbody tr:nth-child(odd){background:#ffffff}
+  .zebra tbody tr:nth-child(even){background:var(--row-even)}
+  .zebra tbody tr:nth-child(odd){background:var(--row-odd)}
   .nowrap{white-space:nowrap}
   .small{font-size:.95rem}
 
@@ -369,3 +373,9 @@
 </script>
 </body>
 </html>
+
+.hc thead th{
+  background:#000;
+  color:var(--brand);
+  border-bottom:1px solid var(--border);
+}
