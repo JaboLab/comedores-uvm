@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Red de Comedores Escolares Comunitarios – UVM</title>
 <style>
+.hc thead th{background:#000;color:var(--brand);border-bottom:1px solid var(--border);}
   :root{
   --row-odd:#ffffff;
   --row-even:#f7f9fc;
@@ -73,7 +74,8 @@
   .hline{height:6px;background:linear-gradient(90deg,#2e7d32,#6fbf73,#f1c40f,#e67e22,#c0392b);border-radius:999px;margin-top:1rem}
   :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:.4rem}
 
-  footer{padding:2rem 0;border-top:1px solid var(--border);color:var(--muted)}
+  footer{
+  padding-left:20px;padding:2rem 0;border-top:1px solid var(--border);color:var(--muted)}
 
   .back-to-top {position:fixed; bottom:1.5rem; right:1.5rem;background:var(--brand); color:#fff;border:none; border-radius:50%;width:48px; height:48px;font-size:1.2rem; cursor:pointer;display:none; box-shadow:0 2px 6px rgba(0,0,0,.3);} 
   .back-to-top:focus-visible {outline:3px solid var(--focus);outline-offset:3px;}
@@ -373,9 +375,3 @@
 </script>
 </body>
 </html>
-
-.hc thead th{
-  background:#000;
-  color:var(--brand);
-  border-bottom:1px solid var(--border);
-}
